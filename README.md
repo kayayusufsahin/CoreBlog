@@ -2,10 +2,6 @@
 
 ASP.NET Core 9 ile geliştirilmiş, çok katmanlı blog platformu: yazar paneli, yönetim paneli, SignalR ile gerçek zamanlı sohbet ve ayrı bir REST API projesi.
 
-![.NET 9](https://img.shields.io/badge/.NET-9.0-512BD4) ![EF Core 9](https://img.shields.io/badge/EF%20Core-9.0-512BD4) ![SQL Server](https://img.shields.io/badge/SQL%20Server-2019-CC2927)
-
-> **In English:** A layered blog platform built with ASP.NET Core 9 MVC, EF Core, FluentValidation and SignalR, plus a separate REST API project.
-
 ## Özellikler
 
 - **Blog:** arama, kategori filtresi, sayfalama, yorum, bülten aboneliği, iletişim formu
@@ -45,7 +41,3 @@ Veritabanı ilk açılışta migration'larla oluşur. Development ortamında ör
 
 - Blog arayüzü ve hata sayfası şablonu: [W3Layouts](http://w3layouts.com), CC BY 3.0
 - Yazar paneli şablonu: Purple Admin, BootstrapDash, MIT (`wwwroot/writer/LICENSE`)
-
-## Geliştirici
-
-Yusuf Şahin Kaya · [github.com/kayayusufsahin](https://github.com/kayayusufsahin)
