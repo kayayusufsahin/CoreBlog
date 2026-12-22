@@ -61,3 +61,9 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# Third-party front-end assets
+WebApplication1/wwwroot/lib/** linguist-vendored
+WebApplication1/wwwroot/web/** linguist-vendored
+WebApplication1/wwwroot/weberror/** linguist-vendored
+WebApplication1/wwwroot/writer/** linguist-vendored
