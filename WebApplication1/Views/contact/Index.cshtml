@@ -1,0 +1,55 @@
+@model cotact
+@{
+    ViewData["Title"] = "İletişim";
+    Layout = "~/Views/Shared/LayoutUserYUSUF.cshtml";
+}
+@section Styles {
+    <link href="~/web/css/contact.css" rel="stylesheet" type="text/css" />
+}
+
+<section class="main-content-w3layouts-agileits">
+    <div class="container">
+        <h3 class="tittle">BİZE ULAŞIN</h3>
+        <p class="sub text-center">Düşünceleriniz bizim için çok önemli</p>
+        <div class="row inner-sec">
+            <div class="col-lg-4 mb-4">
+                <div class="tech-btm">
+                    <h4><i class="fas fa-map-marker-alt"></i> Adres</h4>
+                    <p>Türkiye</p>
+                    <h4 class="mt-3"><i class="far fa-envelope"></i> E-posta</h4>
+                    <p><a href="mailto:info@weblog.com">info@weblog.com</a></p>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="login p-4 bg-light">
+                    <form asp-action="Index" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label asp-for="contactusername">Ad Soyad</label>
+                                <input asp-for="contactusername" class="form-control" maxlength="50" required />
+                                <span asp-validation-for="contactusername" class="text-danger small"></span>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label asp-for="contactmail">E-posta</label>
+                                <input asp-for="contactmail" type="email" class="form-control" maxlength="100" required />
+                                <span asp-validation-for="contactmail" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="contactitle">Konu</label>
+                            <input asp-for="contactitle" class="form-control" maxlength="100" required />
+                            <span asp-validation-for="contactitle" class="text-danger small"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="contactmessage">Mesajınız</label>
+                            <textarea asp-for="contactmessage" class="form-control" rows="6" maxlength="2000" required></textarea>
+                            <span asp-validation-for="contactmessage" class="text-danger small"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit">Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

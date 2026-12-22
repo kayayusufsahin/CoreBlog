@@ -1,0 +1,59 @@
+@{
+    // Yönetim paneli şablonu (stil: wwwroot/css/admin.css)
+    var pageTitle = ViewData["Title"] as string ?? "Yönetim Paneli";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@pageTitle | Weblog Yönetim</title>
+    <link href="~/web/css/bootstrap.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true">
+    <link href="~/css/admin.css" rel="stylesheet" asp-append-version="true">
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="p-body" data-user-id="@User.GetUserId()">
+    <div class="p-shell">
+        @await Html.PartialAsync("~/Views/Admin/solmenüparti.cshtml")
+
+        <div class="p-main">
+            <header class="p-top">
+                <form class="p-search" role="search" asp-controller="blogController1" asp-action="Index" method="get" target="_blank">
+                    <input type="search" class="form-control form-control-sm" name="search" placeholder="Blogda ara..." aria-label="Blogda ara">
+                </form>
+                <span class="ml-auto">Hoş geldiniz, <strong>@User.GetDisplayName()</strong></span>
+                <a asp-controller="blogController1" asp-action="Index" target="_blank"><i class="fa fa-globe"></i> Site</a>
+                <form asp-controller="Login" asp-action="Logout" method="post">
+                    <button type="submit" class="btn btn-link"><i class="fa fa-sign-out"></i> Çıkış</button>
+                </form>
+            </header>
+
+            <main class="p-content">
+                <h1 class="p-title">@pageTitle</h1>
+                @if (TempData["Success"] is string success)
+                {
+                    <div class="alert alert-success">@success</div>
+                }
+                @if (TempData["Error"] is string error)
+                {
+                    <div class="alert alert-danger">@error</div>
+                }
+                @RenderBody()
+            </main>
+
+            <footer class="p-foot">Weblog Yönetim Paneli &copy; @DateTime.Now.Year</footer>
+        </div>
+    </div>
+
+    <script src="~/web/js/jquery-2.2.3.min.js"></script>
+    <script src="~/web/js/bootstrap.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    @if (ViewData["NoChatNotify"] == null)
+    {
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+        <script src="~/js/chat-notify.js" asp-append-version="true"></script>
+    }
+</body>
+</html>

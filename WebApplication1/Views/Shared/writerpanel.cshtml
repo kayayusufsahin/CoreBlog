@@ -1,0 +1,117 @@
+@{
+    // Yazar paneli şablonu (Purple Admin)
+    var pageTitle = ViewData["Title"] as string;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>@(string.IsNullOrEmpty(pageTitle) ? "Yazar Paneli" : pageTitle + " | Yazar Paneli")</title>
+    <link rel="stylesheet" href="~/writer/assets/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="~/writer/assets/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="~/writer/assets/css/style.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+    <link rel="shortcut icon" href="~/writer/assets/images/favicon.ico" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body data-user-id="@User.GetUserId()">
+    <div class="container-scroller">
+        <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo" asp-controller="Dashboard" asp-action="Index"><img src="~/writer/assets/images/logo.svg" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" asp-controller="Dashboard" asp-action="Index"><img src="~/writer/assets/images/logo-mini.svg" alt="logo" /></a>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-stretch">
+                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize" aria-label="Menüyü daralt">
+                    <span class="mdi mdi-menu"></span>
+                </button>
+                <div class="search-field d-none d-md-block">
+                    <form class="d-flex align-items-center h-100" asp-controller="blogController1" asp-action="Index" method="get">
+                        <div class="input-group">
+                            <div class="input-group-prepend bg-transparent">
+                                <i class="input-group-text border-0 mdi mdi-magnify"></i>
+                            </div>
+                            <input type="text" name="search" class="form-control bg-transparent border-0" placeholder="Blogda ara...">
+                        </div>
+                    </form>
+                </div>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-toggle="dropdown" aria-expanded="false">
+                            <div class="nav-profile-img">
+                                <img src="@User.GetImage()" alt="profil" style="object-fit:cover">
+                                <span class="availability-status online"></span>
+                            </div>
+                            <div class="nav-profile-text">
+                                <p class="mb-1 text-black">@User.GetDisplayName()</p>
+                            </div>
+                        </a>
+                        <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
+                            <a class="dropdown-item" asp-controller="Writer" asp-action="writerprofil">
+                                <i class="mdi mdi-account mr-2 text-success"></i> Profilim
+                            </a>
+                            @if (User.IsInRole(Roles.Admin))
+                            {
+                                <a class="dropdown-item" asp-controller="Admin" asp-action="Index">
+                                    <i class="mdi mdi-shield-account mr-2 text-info"></i> Yönetim Paneli
+                                </a>
+                            }
+                            <div class="dropdown-divider"></div>
+                            <form asp-controller="Login" asp-action="Logout" method="post">
+                                <button type="submit" class="dropdown-item"><i class="mdi mdi-logout mr-2 text-primary"></i> Çıkış Yap</button>
+                            </form>
+                        </div>
+                    </li>
+                    <li class="nav-item d-none d-lg-block full-screen-link">
+                        <a class="nav-link"><i class="mdi mdi-fullscreen" id="fullscreen-button"></i></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        @await Component.InvokeAsync("WriterPanelMesaj")
+                    </li>
+                    <li class="nav-item dropdown">
+                        @await Component.InvokeAsync("writerbildirimleri")
+                    </li>
+                    <li class="nav-item nav-logout d-none d-lg-block">
+                        <form asp-controller="Login" asp-action="Logout" method="post" class="h-100 d-flex align-items-center">
+                            <button type="submit" class="nav-link btn btn-link" title="Çıkış yap"><i class="mdi mdi-power"></i></button>
+                        </form>
+                    </li>
+                </ul>
+                <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas" aria-label="Menü">
+                    <span class="mdi mdi-menu"></span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="container-fluid page-body-wrapper">
+            @await Html.PartialAsync("~/Views/Writer/writernavbarpartial.cshtml")
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    @if (TempData["Success"] is string success)
+                    {
+                        <div class="alert alert-success">@success</div>
+                    }
+                    @if (TempData["Error"] is string error)
+                    {
+                        <div class="alert alert-danger">@error</div>
+                    }
+                    @RenderBody()
+                </div>
+                @await Html.PartialAsync("~/Views/Writer/writerfooterpartial2.cshtml")
+            </div>
+        </div>
+    </div>
+
+    <script src="~/writer/assets/vendors/js/vendor.bundle.base.js"></script>
+    <script src="~/writer/assets/js/off-canvas.js"></script>
+    <script src="~/writer/assets/js/hoverable-collapse.js"></script>
+    <script src="~/writer/assets/js/misc.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    @if (ViewData["NoChatNotify"] == null)
+    {
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+        <script src="~/js/chat-notify.js" asp-append-version="true"></script>
+    }
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* Proje geneli küçük ek stiller (tüm layout'lar yükler) */
+
+/* Blog kartları: görseller eşit yükseklikte */
+.blog-card .card-img-top { height: 210px; object-fit: cover; }
+.blog-card .card-title a { color: inherit; }
+
+/* Bülten formundaki uyarılar */
+.newsletter-box .alert { font-size: 13px; }
+
+/* Panel sayfalarında yeni mesaj bildirimi (wwwroot/js/chat-notify.js) */
+#chat-toasts { position: fixed; right: 20px; bottom: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; }
+.chat-toast { display: block; min-width: 240px; max-width: 320px; background: #fff; color: #2c2e3e !important; padding: 12px 16px;
+    border-left: 4px solid #9a55ff; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.15); text-decoration: none !important;
+    animation: chatToastIn .25s ease-out; }
+.chat-toast strong { display: block; margin-bottom: 2px; color: #9a55ff; }
+@keyframes chatToastIn { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Purple Admin içinde form butonları link gibi görünsün */
+.sidebar .nav .nav-item form .nav-link { cursor: pointer; }

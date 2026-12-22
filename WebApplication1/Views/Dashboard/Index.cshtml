@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Panel";
+    Layout = "~/Views/Shared/writerpanel.cshtml";
+}
+
+<div class="page-header">
+    <h3 class="page-title">
+        <span class="page-title-icon bg-gradient-primary text-white mr-2"><i class="mdi mdi-home"></i></span>
+        Panel
+    </h3>
+    <nav aria-label="breadcrumb">
+        <a asp-controller="blogController1" asp-action="blogADDwriterpanel" class="btn btn-gradient-primary btn-sm">
+            <i class="mdi mdi-plus"></i> Yeni Blog
+        </a>
+    </nav>
+</div>
+
+<div class="row">
+    <div class="col-md-3 stretch-card grid-margin">
+        <div class="card bg-gradient-danger card-img-holder text-white">
+            <div class="card-body">
+                <img src="~/writer/assets/images/dashboard/circle.svg" class="card-img-absolute" alt="" />
+                <h4 class="font-weight-normal mb-3">Toplam blog <i class="mdi mdi-chart-line mdi-24px float-right"></i></h4>
+                <h2 class="mb-2">@ViewBag.v1</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 stretch-card grid-margin">
+        <div class="card bg-gradient-info card-img-holder text-white">
+            <div class="card-body">
+                <img src="~/writer/assets/images/dashboard/circle.svg" class="card-img-absolute" alt="" />
+                <h4 class="font-weight-normal mb-3">Bloglarım <i class="mdi mdi-bookmark-outline mdi-24px float-right"></i></h4>
+                <h2 class="mb-2">@ViewBag.v2</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 stretch-card grid-margin">
+        <div class="card bg-gradient-success card-img-holder text-white">
+            <div class="card-body">
+                <img src="~/writer/assets/images/dashboard/circle.svg" class="card-img-absolute" alt="" />
+                <h4 class="font-weight-normal mb-3">Kategoriler <i class="mdi mdi-diamond mdi-24px float-right"></i></h4>
+                <h2 class="mb-2">@ViewBag.v3</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 stretch-card grid-margin">
+        <a asp-controller="Chat" asp-action="Index" class="card bg-gradient-primary card-img-holder text-white text-decoration-none">
+            <div class="card-body">
+                <img src="~/writer/assets/images/dashboard/circle.svg" class="card-img-absolute" alt="" />
+                <h4 class="font-weight-normal mb-3">Okunmamış mesaj <i class="mdi mdi-message-text mdi-24px float-right"></i></h4>
+                <h2 class="mb-2">@ViewBag.v4</h2>
+            </div>
+        </a>
+    </div>
+</div>
+
+@await Component.InvokeAsync("BloglistDashBoard")
+
+<div class="row">
+    @await Component.InvokeAsync("writeraboutDashBoard")
+</div>
+
+<div class="row">
+    @await Component.InvokeAsync("katagriblogiçerikDashBoard")
+</div>

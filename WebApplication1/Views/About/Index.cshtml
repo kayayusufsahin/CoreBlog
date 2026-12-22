@@ -1,0 +1,50 @@
+@model about?
+@{
+    ViewData["Title"] = "Hakkımızda";
+    Layout = "~/Views/Shared/LayoutUserYUSUF.cshtml";
+}
+
+<section class="main-content-w3layouts-agileits">
+    <div class="container">
+        <h3 class="tittle">HAKKIMIZDA</h3>
+        <div class="row inner-sec">
+            <div class="col-lg-8 left-blog-info-w3layouts-agileits text-left">
+                <div class="blog-grid-top">
+                    <div class="blog_info_left_grid">
+                        <img src="~/web/images/b5.jpg" class="img-fluid" alt="">
+                    </div>
+                    <h3 class="mt-4">Merhaba! Ben Yusuf Şahin Kaya</h3>
+                    @if (!string.IsNullOrWhiteSpace(Model?.aboutdetails1))
+                    {
+                        <p>@Model.aboutdetails1</p>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model?.aboutdetails2))
+                    {
+                        <p>@Model.aboutdetails2</p>
+                    }
+                    <h4 class="mt-4">Eğitim ve Öğrenme Süreci</h4>
+                    <p>Bilgisayar programcılığı eğitimim boyunca algoritmalar, nesne yönelimli programlama ve yazılım mimarisi üzerine çalıştım.</p>
+                    <h4 class="mt-3">Yapay Zeka ve Derin Öğrenme</h4>
+                    <p>Makine öğrenmesi ve derin öğrenme alanlarındaki gelişmeleri takip ediyor, küçük projelerle deneyim kazanıyorum.</p>
+                    <h4 class="mt-3">Web Programlama ve Geliştirme</h4>
+                    <p>ASP.NET Core, Entity Framework Core ve SignalR ile katmanlı mimaride web uygulamaları geliştiriyorum.</p>
+                    <h4 class="mt-3">Veritabanı Yönetimi</h4>
+                    <p>SQL Server üzerinde veritabanı tasarımı, sorgu yazımı ve migration yönetimi konularında çalışıyorum.</p>
+                    <a asp-controller="blogController1" asp-action="Index" class="btn btn-primary read-m mt-3">Yazılarımı okuyun</a>
+                </div>
+            </div>
+            <aside class="col-lg-4 agileits-w3ls-right-blog-con text-right">
+                <div class="right-blog-info text-left">
+                    <div class="tech-btm">
+                        <img src="~/web/images/banner1.jpg" class="img-fluid" alt="">
+                    </div>
+                    @await Component.InvokeAsync("katagriblogiçerik")
+                    <div class="tech-btm">
+                        <h4>İletişim</h4>
+                        <p>Sorularınız ve önerileriniz için <a asp-controller="contact" asp-action="Index">iletişim sayfasından</a> bize yazabilirsiniz.</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>

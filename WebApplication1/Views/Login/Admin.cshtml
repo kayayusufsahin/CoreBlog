@@ -1,0 +1,53 @@
+@model LoginViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetici Girişi | Weblog</title>
+    <link href="~/web/css/bootstrap.css" rel="stylesheet">
+    <link href="~/css/admin.css" rel="stylesheet" asp-append-version="true">
+</head>
+<body class="p-body">
+    <main class="p-login">
+        <div class="p-card">
+            <div class="p-card-body">
+                <h1>Yönetim paneli</h1>
+                <p class="text-muted">Devam etmek için yönetici hesabınızla giriş yapın.</p>
+
+                @if (TempData["Success"] is string ok)
+                {
+                    <div class="alert alert-success">@ok</div>
+                }
+
+                <form asp-action="Admin" method="post">
+                    <input type="hidden" asp-for="ReturnUrl" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="form-group">
+                        <label asp-for="Mail">E-posta</label>
+                        <input asp-for="Mail" type="email" class="form-control" autocomplete="username" autofocus>
+                        <span asp-validation-for="Mail" class="text-danger small"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Password">Şifre</label>
+                        <input asp-for="Password" class="form-control" autocomplete="current-password">
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="form-group">
+                        <label><input asp-for="RememberMe" /> Beni hatırla</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Giriş yap</button>
+                </form>
+                <p class="mt-3 mb-0 small">
+                    <a asp-controller="blogController1" asp-action="Index">Siteye dön</a> ·
+                    <a asp-action="Index">Yazar girişi</a>
+                </p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

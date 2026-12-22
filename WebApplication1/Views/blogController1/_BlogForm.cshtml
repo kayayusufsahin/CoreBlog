@@ -1,0 +1,36 @@
+@model blog
+@* Blog ekleme ve düzenleme sayfalarının ortak formu *@
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<div class="form-group">
+    <label asp-for="title">Blog başlığı</label>
+    <input asp-for="title" class="form-control" maxlength="150" />
+    <span asp-validation-for="title" class="text-danger small"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="katagoriID">Kategori</label>
+    <select asp-for="katagoriID" asp-items="(List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.i" class="form-control">
+        <option value="0">-- Kategori seçiniz --</option>
+    </select>
+    <span asp-validation-for="katagoriID" class="text-danger small"></span>
+</div>
+
+<div class="form-row">
+    <div class="form-group col-md-6">
+        <label asp-for="blogbüyükresim">Blog görseli (URL)</label>
+        <input asp-for="blogbüyükresim" class="form-control" placeholder="/web/images/b1.jpg veya https://..." />
+        <span asp-validation-for="blogbüyükresim" class="text-danger small"></span>
+    </div>
+    <div class="form-group col-md-6">
+        <label asp-for="blogküçükresim">Küçük görsel (URL, isteğe bağlı)</label>
+        <input asp-for="blogküçükresim" class="form-control" placeholder="/web/images/1.jpg" />
+    </div>
+</div>
+
+<div class="form-group">
+    <label asp-for="blogcontent">İçerik</label>
+    @* Eskiden bu alan yanlışlıkla katagoriID'ye bağlıydı *@
+    <textarea asp-for="blogcontent" class="form-control" rows="12"></textarea>
+    <span asp-validation-for="blogcontent" class="text-danger small"></span>
+</div>

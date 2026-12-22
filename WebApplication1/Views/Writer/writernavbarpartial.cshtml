@@ -1,0 +1,76 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString()?.ToLowerInvariant();
+    var action = ViewContext.RouteData.Values["action"]?.ToString()?.ToLowerInvariant();
+    string Active(string c, string? a = null) =>
+        controller == c.ToLowerInvariant() && (a == null || action == a.ToLowerInvariant()) ? "active" : "";
+}
+<nav class="sidebar sidebar-offcanvas" id="sidebar">
+    <ul class="nav">
+        <li class="nav-item nav-profile">
+            <a asp-controller="Writer" asp-action="writerprofil" class="nav-link">
+                <div class="nav-profile-image">
+                    <img src="@User.GetImage()" alt="profil" style="object-fit:cover">
+                    <span class="login-status online"></span>
+                </div>
+                <div class="nav-profile-text d-flex flex-column">
+                    <span class="font-weight-bold mb-2">@User.GetDisplayName()</span>
+                    <span class="text-secondary text-small">@(User.IsInRole(Roles.Admin) ? "Yönetici" : "Yazar")</span>
+                </div>
+                <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i>
+            </a>
+        </li>
+        <li class="nav-item @Active("Dashboard")">
+            <a class="nav-link" asp-controller="Dashboard" asp-action="Index">
+                <span class="menu-title">Panel</span>
+                <i class="mdi mdi-home menu-icon"></i>
+            </a>
+        </li>
+        <li class="nav-item @Active("Writer")">
+            <a class="nav-link" asp-controller="Writer" asp-action="writerprofil">
+                <span class="menu-title">Profilim</span>
+                <i class="mdi mdi-contacts menu-icon"></i>
+            </a>
+        </li>
+        <li class="nav-item @Active("blogController1", "Bloglistbywriterpanel")">
+            <a class="nav-link" asp-controller="blogController1" asp-action="Bloglistbywriterpanel">
+                <span class="menu-title">Bloglarım</span>
+                <i class="mdi mdi-format-list-bulleted menu-icon"></i>
+            </a>
+        </li>
+        <li class="nav-item @Active("blogController1", "blogADDwriterpanel")">
+            <a class="nav-link" asp-controller="blogController1" asp-action="blogADDwriterpanel">
+                <span class="menu-title">Yeni Blog</span>
+                <i class="mdi mdi-plus-box menu-icon"></i>
+            </a>
+        </li>
+        <li class="nav-item @Active("Chat")">
+            <a class="nav-link" asp-controller="Chat" asp-action="Index">
+                <span class="menu-title">Sohbet</span>
+                <i class="mdi mdi-message-text menu-icon"></i>
+            </a>
+        </li>
+        @if (User.IsInRole(Roles.Admin))
+        {
+            <li class="nav-item">
+                <a class="nav-link" asp-controller="Admin" asp-action="Index">
+                    <span class="menu-title">Yönetim Paneli</span>
+                    <i class="mdi mdi-shield-account menu-icon"></i>
+                </a>
+            </li>
+        }
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="blogController1" asp-action="Index" target="_blank">
+                <span class="menu-title">Siteye Git</span>
+                <i class="mdi mdi-web menu-icon"></i>
+            </a>
+        </li>
+        <li class="nav-item">
+            <form asp-controller="Login" asp-action="Logout" method="post">
+                <button type="submit" class="nav-link btn btn-link w-100 text-left border-0 bg-transparent">
+                    <span class="menu-title">Çıkış Yap</span>
+                    <i class="mdi mdi-logout menu-icon"></i>
+                </button>
+            </form>
+        </li>
+    </ul>
+</nav>

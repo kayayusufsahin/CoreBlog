@@ -1,0 +1,39 @@
+@model List<comment>
+@{
+    ViewData["Title"] = "Yorumlar";
+    Layout = "~/Views/Shared/admin.cshtml";
+    var titles = ViewBag.BlogTitles as Dictionary<int, string> ?? new();
+}
+
+<div class="p-card">
+    <div class="p-card-head"><h5>Yorumlar (@Model.Count)</h5></div>
+    <div class="p-card-body table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr><th>Ad</th><th>Yorum</th><th>Blog</th><th>Tarih</th><th>Durum</th><th class="text-right">İşlemler</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    var visible = c.commentstatus == "true";
+                    <tr>
+                        <td><strong>@c.commentuserName</strong></td>
+                        <td>@if (!string.IsNullOrWhiteSpace(c.commenttitle)) { <strong>@c.commenttitle: </strong> } @TextHelper.Shorten(c.commentcontent, 80)</td>
+                        <td><a asp-controller="blogController1" asp-action="BlogReadall" asp-route-id="@c.blogID" target="_blank">@(titles.TryGetValue(c.blogID, out var t) ? TextHelper.Shorten(t, 30) : "#" + c.blogID)</a></td>
+                        <td><small>@c.commentDate.ToString("dd.MM.yyyy HH:mm")</small></td>
+                        <td><span class="label @(visible ? "label-primary" : "label-default")">@(visible ? "Yayında" : "Gizli")</span></td>
+                        <td class="text-right text-nowrap">
+                            <form asp-action="CommentToggle" asp-route-id="@c.commentID" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-white btn-xs">@(visible ? "Gizle" : "Yayınla")</button>
+                            </form>
+                            <form asp-action="CommentDelete" asp-route-id="@c.commentID" method="post" class="d-inline"
+                                  onsubmit="return confirm('Yorumu silmek istediğinize emin misiniz?');">
+                                <button type="submit" class="btn btn-danger btn-xs"><i class="fa fa-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+@model List<katagori>
+@{
+    var counts = ViewBag.Counts as Dictionary<int, int> ?? new();
+    var total = (int)ViewBag.Total;
+}
+<div class="col-md-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Kategoriler</h4>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Kategori adı</th>
+                            <th>Durum</th>
+                            <th>Blog sayısı</th>
+                            <th style="width:35%">Oran</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            var n = counts.TryGetValue(item.katagoriID, out var c) ? c : 0;
+                            var pct = n * 100 / total;
+                            <tr>
+                                <td>@item.katagoriID</td>
+                                <td>@item.katagoriName</td>
+                                <td>
+                                    @if (item.katagoristatus)
+                                    {
+                                        <label class="badge badge-gradient-success">Aktif</label>
+                                    }
+                                    else
+                                    {
+                                        <label class="badge badge-gradient-danger">Pasif</label>
+                                    }
+                                </td>
+                                <td>@n</td>
+                                <td>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-gradient-success" role="progressbar" style="width: @pct%" aria-valuenow="@pct" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

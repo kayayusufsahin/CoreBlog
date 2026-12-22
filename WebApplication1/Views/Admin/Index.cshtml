@@ -1,0 +1,79 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Panel";
+    Layout = "~/Views/Shared/admin.cshtml";
+
+    var stats = new[]
+    {
+        ("Bloglar", Model.BlogCount, "fa-file-text-o", "Blogs", "label-success"),
+        ("Yazarlar", Model.WriterCount, "fa-users", "Writers", "label-info"),
+        ("Kategoriler", Model.CategoryCount, "fa-tags", "Categories", "label-primary"),
+        ("Yorumlar", Model.CommentCount, "fa-comment-o", "Comments", "label-warning"),
+        ("Yeni Mesaj", Model.UnreadContactCount, "fa-envelope", "Contacts", "label-danger"),
+        ("Bülten Abonesi", Model.SubscriberCount, "fa-paper-plane", "Newsletter", "label-success")
+    };
+}
+
+<div class="row">
+    @foreach (var (title, count, icon, action, label) in stats)
+    {
+        <div class="col-lg-2 col-md-4 col-sm-6">
+            <a asp-action="@action" class="text-decoration-none">
+                <div class="p-card">
+                    <div class="p-card-head">
+                        <span class="label @label float-right"><i class="fa @icon"></i></span>
+                        <h5>@title</h5>
+                    </div>
+                    <div class="p-card-body">
+                        <h1 class="no-margins">@count</h1>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+</div>
+
+<div class="row">
+    <div class="col-lg-7">
+        <div class="p-card">
+            <div class="p-card-head"><h5>Son eklenen bloglar</h5></div>
+            <div class="p-card-body">
+                <table class="table table-hover no-margins">
+                    <thead><tr><th>Başlık</th><th>Yazar</th><th>Kategori</th><th>Tarih</th></tr></thead>
+                    <tbody>
+                        @foreach (var b in Model.LatestBlogs)
+                        {
+                            <tr>
+                                <td><a asp-controller="blogController1" asp-action="BlogReadall" asp-route-id="@b.blogID" target="_blank">@TextHelper.Shorten(b.title, 45)</a></td>
+                                <td>@(b.writer?.yazarName ?? "-")</td>
+                                <td><span class="label label-primary">@(b.katagorı?.katagoriName ?? "-")</span></td>
+                                <td><small>@b.creatdate.ToString("dd.MM.yyyy")</small></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="p-card">
+            <div class="p-card-head"><h5>Son iletişim mesajları</h5></div>
+            <div class="p-card-body">
+                @if (!Model.LatestContacts.Any())
+                {
+                    <p class="text-muted">Mesaj yok.</p>
+                }
+                <ul class="list-group">
+                    @foreach (var c in Model.LatestContacts)
+                    {
+                        <li class="list-group-item">
+                            @if (c.contactstatus) { <span class="label label-danger float-right">yeni</span> }
+                            <a asp-action="ContactDetail" asp-route-id="@c.contactID"><strong>@c.contactusername</strong></a>
+                            <div class="small text-muted">@c.contactitle · @c.contactedate.ToString("dd.MM.yyyy HH:mm")</div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    string Active(params string[] actions) =>
+        string.Equals(controller, "Admin", StringComparison.OrdinalIgnoreCase) &&
+        actions.Any(a => action.StartsWith(a, StringComparison.OrdinalIgnoreCase)) ? "active" : "";
+    var chatActive = string.Equals(controller, "Chat", StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<aside class="p-side">
+    <div class="p-user">
+        <img alt="" src="@User.GetImage()" />
+        <div>
+            <strong>@User.GetDisplayName()</strong>
+            <small>Yönetici</small>
+        </div>
+    </div>
+    <ul class="p-menu">
+        <li class="@(Active("Index"))"><a asp-controller="Admin" asp-action="Index"><i class="fa fa-th-large"></i> Panel</a></li>
+        <li class="@(Active("Blog"))"><a asp-controller="Admin" asp-action="Blogs"><i class="fa fa-file-text-o"></i> Bloglar</a></li>
+        <li class="@(Active("Categor"))"><a asp-controller="Admin" asp-action="Categories"><i class="fa fa-tags"></i> Kategoriler</a></li>
+        <li class="@(Active("Writer"))"><a asp-controller="Admin" asp-action="Writers"><i class="fa fa-users"></i> Yazarlar</a></li>
+        <li class="@(Active("Comment"))"><a asp-controller="Admin" asp-action="Comments"><i class="fa fa-comment-o"></i> Yorumlar</a></li>
+        <li class="@(Active("Contact"))"><a asp-controller="Admin" asp-action="Contacts"><i class="fa fa-envelope"></i> İletişim mesajları</a></li>
+        <li class="@(Active("Newsletter"))"><a asp-controller="Admin" asp-action="Newsletter"><i class="fa fa-paper-plane"></i> Bülten aboneleri</a></li>
+        <li class="@chatActive"><a asp-controller="Chat" asp-action="Index" asp-route-panel="admin"><i class="fa fa-comments"></i> Sohbet</a></li>
+        <li class="@(Active("Employees"))"><a asp-controller="Admin" asp-action="Employees"><i class="fa fa-plug"></i> REST API (Çalışanlar)</a></li>
+        <li><a asp-controller="Writer" asp-action="writerprofil"><i class="fa fa-user"></i> Profilim</a></li>
+        <li><a asp-controller="Dashboard" asp-action="Index"><i class="fa fa-pencil"></i> Yazar paneli</a></li>
+    </ul>
+</aside>

@@ -1,0 +1,38 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Giriş Yap";
+    Layout = "~/Views/Shared/LayoutUserYUSUF.cshtml";
+}
+
+<section class="main-content-w3layouts-agileits">
+    <div class="container">
+        <h3 class="tittle">Giriş Yap</h3>
+        <div class="row inner-sec">
+            <div class="login p-5 bg-light mx-auto" style="max-width:480px;width:100%">
+                <form asp-action="Index" method="post">
+                    <input type="hidden" asp-for="ReturnUrl" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="form-group">
+                        <label asp-for="Mail" class="mb-2">E-posta adresi</label>
+                        <input asp-for="Mail" type="email" class="form-control" autocomplete="username" autofocus />
+                        <span asp-validation-for="Mail" class="text-danger small"></span>
+                        <small class="form-text text-muted">E-posta adresiniz gizli tutulur.</small>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Password" class="mb-2">Şifre</label>
+                        <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label">Beni hatırla</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit mb-4">Oturum Aç</button>
+                    <p class="mb-1">Hesabınız yok mu? <a asp-controller="Register" asp-action="Index">Hemen kayıt olun</a></p>
+                    <p class="mb-0"><a asp-action="Admin"><i class="fas fa-user-shield"></i> Yönetici girişi</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

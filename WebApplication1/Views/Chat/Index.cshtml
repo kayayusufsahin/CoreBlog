@@ -1,0 +1,77 @@
+@model ChatIndexViewModel
+@{
+    ViewData["Title"] = "Sohbet";
+    Layout = ViewBag.Layout as string ?? "~/Views/Shared/writerpanel.cshtml";
+    ViewData["NoChatNotify"] = true; // bu sayfada global bildirim scriptine gerek yok
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/chat.css" asp-append-version="true" />
+}
+
+<div id="chat-app" class="chat-app" data-user-id="@Model.CurrentUserId" data-selected="@(Model.SelectedUserId?.ToString() ?? "")">
+    <aside class="chat-sidebar">
+        <div class="chat-sidebar-head">
+            <strong>Sohbetler</strong>
+            <span class="chat-conn" id="chat-conn" title="Bağlantı durumu">bağlanıyor…</span>
+        </div>
+        <div class="chat-search">
+            <input type="search" id="chat-search" placeholder="Kişi ara..." autocomplete="off" />
+        </div>
+        <ul class="chat-contacts" id="chat-contacts">
+            <li class="chat-contact" data-id="" data-name="Genel Sohbet">
+                <div class="chat-avatar chat-avatar-group">#</div>
+                <div class="chat-contact-info">
+                    <div class="chat-contact-name">Genel Sohbet</div>
+                    <div class="chat-contact-sub">Herkesin katıldığı oda</div>
+                </div>
+                <span class="chat-badge" data-badge="" style="display:none">0</span>
+            </li>
+            @foreach (var c in Model.Contacts)
+            {
+                <li class="chat-contact" data-id="@c.Id" data-name="@c.Name" data-image="@c.Image">
+                    <div class="chat-avatar-wrap">
+                        <img class="chat-avatar" src="@c.Image" alt="" />
+                        <span class="chat-dot @(c.IsOnline ? "online" : "")" data-dot="@c.Id"></span>
+                    </div>
+                    <div class="chat-contact-info">
+                        <div class="chat-contact-name">@c.Name</div>
+                        <div class="chat-contact-sub" data-status="@c.Id">@(c.IsOnline ? "çevrimiçi" : (c.Role == Roles.Admin ? "yönetici" : "yazar"))</div>
+                    </div>
+                    <span class="chat-badge" data-badge="@c.Id" style="@(c.Unread > 0 ? "" : "display:none")">@c.Unread</span>
+                </li>
+            }
+            @if (!Model.Contacts.Any())
+            {
+                <li class="chat-empty">Henüz başka kullanıcı yok.</li>
+            }
+        </ul>
+    </aside>
+
+    <section class="chat-main">
+        <header class="chat-main-head">
+            <button type="button" class="chat-back" id="chat-back" aria-label="Kişilere dön">‹</button>
+            <img class="chat-avatar" id="chat-head-img" src="" alt="" style="display:none" />
+            <div class="chat-avatar chat-avatar-group" id="chat-head-group">#</div>
+            <div>
+                <div class="chat-head-name" id="chat-head-name">Genel Sohbet</div>
+                <div class="chat-head-status" id="chat-head-status">Tüm kullanıcılar</div>
+            </div>
+        </header>
+
+        <div class="chat-messages" id="chat-messages" aria-live="polite">
+            <div class="chat-placeholder">Mesajlar yükleniyor…</div>
+        </div>
+
+        <div class="chat-typing" id="chat-typing">yazıyor…</div>
+
+        <form class="chat-form" id="chat-form" autocomplete="off">
+            <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Mesajınızı yazın... (Enter: gönder, Shift+Enter: yeni satır)" disabled></textarea>
+            <button type="submit" id="chat-send" disabled>Gönder</button>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+}

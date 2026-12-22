@@ -1,0 +1,34 @@
+@model List<EmployeeDto>
+@{
+    ViewData["Title"] = "REST API - Çalışanlar";
+    Layout = "~/Views/Shared/admin.cshtml";
+}
+
+<div class="p-card">
+    <div class="p-card-head">
+        <h5>BlogApidemo API'sinden gelen çalışanlar</h5>
+        <div class="p-card-tools"><small class="text-muted">@ViewBag.ApiUrl</small></div>
+    </div>
+    <div class="p-card-body">
+        @if (ViewBag.Error is string err)
+        {
+            <div class="alert alert-warning">@err</div>
+        }
+        else if (!Model.Any())
+        {
+            <p class="text-muted">API'de kayıtlı çalışan yok.</p>
+        }
+        else
+        {
+            <table class="table table-striped">
+                <thead><tr><th>#</th><th>Adı Soyadı</th></tr></thead>
+                <tbody>
+                    @foreach (var e in Model)
+                    {
+                        <tr><td>@e.ID</td><td>@e.Name</td></tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

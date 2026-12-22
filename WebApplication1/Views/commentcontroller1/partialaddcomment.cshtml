@@ -1,0 +1,23 @@
+@model int
+@* Model = blogID. Eskiden yorumlar hep blogID=14'e kaydediliyordu. *@
+<div class="comment-top">
+    <h4>Bir yorum yapın</h4>
+    @if (TempData["CommentSuccess"] is string ok)
+    {
+        <div class="alert alert-success">@ok</div>
+    }
+    @if (TempData["CommentError"] is string err)
+    {
+        <div class="alert alert-danger">@err</div>
+    }
+    <div class="comment-bottom">
+        <form asp-controller="commentcontroller1" asp-action="partialaddcomment" method="post">
+            <input type="hidden" name="blogID" value="@Model" />
+            <input class="form-control" type="text" name="commentuserName" placeholder="Adınız soyadınız" maxlength="50" required
+                   value="@(User.Identity?.IsAuthenticated == true ? User.GetDisplayName() : "")">
+            <input class="form-control" type="text" name="commenttitle" placeholder="Konu" maxlength="100">
+            <textarea class="form-control" name="commentcontent" placeholder="Yorumunuz..." maxlength="1000" required></textarea>
+            <button type="submit" class="btn btn-primary submit">Yorum ekle</button>
+        </form>
+    </div>
+</div>

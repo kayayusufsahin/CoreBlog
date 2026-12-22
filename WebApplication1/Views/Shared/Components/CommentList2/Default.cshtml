@@ -1,0 +1,25 @@
+@model IEnumerable<comment>
+<div class="comment-top">
+    <h4>Yorumlar (@Model.Count())</h4>
+    @if (!Model.Any())
+    {
+        <p class="text-muted">Henüz yorum yapılmamış. İlk yorumu siz yapın!</p>
+    }
+    @foreach (var item in Model)
+    {
+        <div class="media mb-3">
+            <img src="~/web/images/t1.jpg" alt="" class="img-fluid mr-3" style="width:60px" />
+            <div class="media-body">
+                <h5 class="mt-0">
+                    @item.commentuserName
+                    <small class="text-muted ml-2">@item.commentDate.ToString("dd.MM.yyyy HH:mm")</small>
+                </h5>
+                @if (!string.IsNullOrWhiteSpace(item.commenttitle))
+                {
+                    <strong>@item.commenttitle</strong>
+                }
+                <p>@item.commentcontent</p>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,46 @@
+@model List<writer>
+@{
+    ViewData["Title"] = "Yazarlar";
+    Layout = "~/Views/Shared/admin.cshtml";
+    var counts = ViewBag.BlogCounts as Dictionary<int, int> ?? new();
+    var me = User.GetUserId();
+}
+
+<div class="p-card">
+    <div class="p-card-head"><h5>Yazarlar (@Model.Count)</h5></div>
+    <div class="p-card-body table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr><th></th><th>Ad soyad</th><th>E-posta</th><th>Blog</th><th>Yetki</th><th>Durum</th><th class="text-right">İşlemler</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var w in Model)
+                {
+                    var active = AuthHelper.IsActive(w);
+                    var isAdmin = w.writerrole == Roles.Admin;
+                    <tr>
+                        <td><img src="@TextHelper.Avatar(w.writeriamge)" class="rounded-circle" style="width:32px;height:32px;object-fit:cover" alt="" /></td>
+                        <td><strong>@w.yazarName</strong> @if (w.yazarID == me) { <small class="text-muted">(siz)</small> }</td>
+                        <td>@w.writermail</td>
+                        <td>@(counts.TryGetValue(w.yazarID, out var n) ? n : 0)</td>
+                        <td><span class="label @(isAdmin ? "label-warning" : "label-info")">@(isAdmin ? "Yönetici" : "Yazar")</span></td>
+                        <td><span class="label @(active ? "label-primary" : "label-default")">@(active ? "Aktif" : "Pasif")</span></td>
+                        <td class="text-right text-nowrap">
+                            @if (w.yazarID != me)
+                            {
+                                <a asp-controller="Chat" asp-action="Index" asp-route-userId="@w.yazarID" asp-route-panel="admin" class="btn btn-white btn-xs"><i class="fa fa-comments"></i> Mesaj</a>
+                                <form asp-action="WriterToggle" asp-route-id="@w.yazarID" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-xs @(active ? "btn-default" : "btn-primary")">@(active ? "Pasif yap" : "Aktif yap")</button>
+                                </form>
+                                <form asp-action="WriterRole" asp-route-id="@w.yazarID" method="post" class="d-inline"
+                                      onsubmit="return confirm('Kullanıcının yetkisi değiştirilecek. Emin misiniz?');">
+                                    <button type="submit" class="btn btn-warning btn-xs">@(isAdmin ? "Yazar yap" : "Yönetici yap")</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Profilim";
+    Layout = "~/Views/Shared/writerpanel.cshtml";
+}
+
+<div class="page-header">
+    <h3 class="page-title">Profilim</h3>
+</div>
+
+<div class="row">
+    <div class="col-md-4 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body text-center">
+                <img src="@TextHelper.Avatar(Model.ImageUrl)" class="rounded-circle mb-3" style="width:120px;height:120px;object-fit:cover" alt="profil" />
+                <h4>@Model.Name</h4>
+                <p class="text-muted">@Model.Mail</p>
+                <p>@Model.About</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Profil bilgileri</h4>
+                @* Eskiden form "WriterController" adında olmayan bir controller'a gidiyor ve iç içe form kullanıyordu *@
+                <form asp-controller="Writer" asp-action="writerprofil" method="post" enctype="multipart/form-data" class="forms-sample">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="form-group">
+                        <label asp-for="Name">Ad soyad</label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Mail">E-posta</label>
+                        <input asp-for="Mail" type="email" class="form-control" />
+                        <span asp-validation-for="Mail" class="text-danger small"></span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label asp-for="NewPassword">Yeni şifre (değiştirmek istemiyorsanız boş bırakın)</label>
+                            <input asp-for="NewPassword" class="form-control" autocomplete="new-password" />
+                            <span asp-validation-for="NewPassword" class="text-danger small"></span>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="ConfirmPassword">Yeni şifre (tekrar)</label>
+                            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label asp-for="ImageFile">Resim yükle</label>
+                            <input asp-for="ImageFile" type="file" accept="image/*" class="form-control" />
+                            <span asp-validation-for="ImageFile" class="text-danger small"></span>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label asp-for="ImageUrl">veya resim adresi (URL)</label>
+                            <input asp-for="ImageUrl" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="About">Hakkımda</label>
+                        <textarea asp-for="About" class="form-control" rows="6"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-gradient-primary mr-2">Güncelle</button>
+                    <a asp-controller="Dashboard" asp-action="Index" class="btn btn-light">İptal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

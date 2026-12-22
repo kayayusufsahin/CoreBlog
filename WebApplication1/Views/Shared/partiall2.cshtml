@@ -1,0 +1,29 @@
+<div class="col-md-4 top-forms text-center mt-lg-3 mt-md-1 mt-0">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <span>Hoş geldin, <strong>@User.GetDisplayName()</strong></span>
+        <span class="mx-lg-3 mx-md-2 mx-1">
+            @if (User.IsInRole(Roles.Admin))
+            {
+                <a asp-controller="Admin" asp-action="Index"><i class="fas fa-cogs"></i> Yönetim</a>
+            }
+            else
+            {
+                <a asp-controller="Dashboard" asp-action="Index"><i class="fas fa-tachometer-alt"></i> Panelim</a>
+            }
+        </span>
+        <form asp-controller="Login" asp-action="Logout" method="post" class="d-inline">
+            <button type="submit" class="btn btn-link p-0 align-baseline"><i class="fas fa-sign-out-alt"></i> Çıkış</button>
+        </form>
+    }
+    else
+    {
+        <span>Tekrar hoş geldiniz</span>
+        <span class="mx-lg-4 mx-md-2 mx-1">
+            <a asp-controller="Login" asp-action="Index"><i class="fas fa-lock"></i> Giriş Yap</a>
+        </span>
+        <span>
+            <a asp-controller="Register" asp-action="Index"><i class="far fa-user"></i> Kayıt Ol</a>
+        </span>
+    }
+</div>

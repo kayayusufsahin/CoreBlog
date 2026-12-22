@@ -1,0 +1,26 @@
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 footer-grid-agileits-w3ls text-left">
+                <h3>HAKKIMIZDA</h3>
+                <h4>Merhaba! Ben Yusuf Şahin Kaya</h4>
+                <p>Bilgisayar programcılığı alanında eğitim aldım ve kendimi sürekli geliştirmeye ve yeni teknolojiler öğrenmeye önem veriyorum. Bu blog sayfasında bilgi ve deneyimlerimi paylaşıyorum.</p>
+                <div class="read">
+                    <a asp-controller="About" asp-action="Index" class="btn btn-primary read-m">DAHA FAZLA OKU</a>
+                </div>
+            </div>
+            <div class="col-lg-4 footer-grid-agileits-w3ls text-left">
+                @await Component.InvokeAsync("last3post")
+            </div>
+            <div class="col-lg-4 subscribe-main footer-grid-agileits-w3ls text-left">
+                <h2>BÜLTEN</h2>
+                @await Html.PartialAsync("~/Views/NewsLetter/addmail.cshtml")
+            </div>
+        </div>
+        <div class="footer-cpy text-center">
+            <div class="w3layouts-agile-copyrightbottom">
+                <p>© @DateTime.Now.Year Weblog - Tüm hakları saklıdır | Tasarım: <a href="http://w3layouts.com/" target="_blank" rel="noopener">W3layouts</a></p>
+            </div>
+        </div>
+    </div>
+</footer>

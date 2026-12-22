@@ -1,0 +1,20 @@
+@model blog
+@{
+    ViewData["Title"] = "Blog Düzenle";
+    Layout = "~/Views/Shared/writerpanel.cshtml";
+}
+
+<div class="page-header">
+    <h3 class="page-title">Blog düzenle</h3>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="editblog" method="post">
+            <input type="hidden" asp-for="blogID" />
+            <partial name="_BlogForm" model="Model" />
+            <button type="submit" class="btn btn-gradient-primary mr-2">Güncelle</button>
+            <a asp-action="Bloglistbywriterpanel" class="btn btn-light">İptal</a>
+        </form>
+    </div>
+</div>

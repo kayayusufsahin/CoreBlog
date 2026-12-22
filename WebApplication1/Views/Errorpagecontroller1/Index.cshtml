@@ -1,0 +1,37 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <title>@ViewBag.Code - Hata | Weblog</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="~/weberror/css/style.css" type="text/css" media="all" />
+    <link href="~/weberror/css/font-awesome.css" rel="stylesheet">
+</head>
+<body>
+    <section class="w3l-error-61-404">
+        <div class="error-61-mian">
+            <div class="wrapper">
+                <div class="errors-16-top">
+                    <div class="errors-16-info">
+                        <h3>@ViewBag.Code</h3>
+                        <p>@ViewBag.Message</p>
+                        <form action="/blogController1/Index" method="get" class="d-flex error-page-form">
+                            <input type="search" name="search" placeholder="Blogda ara..." required="required">
+                            <button type="submit" aria-label="Ara"><span class="fa fa-search" aria-hidden="true"></span></button>
+                        </form>
+                        <p style="margin-top:20px"><a href="/blogController1/Index" style="color:#fff;text-decoration:underline">Ana sayfaya dön</a></p>
+                    </div>
+                </div>
+                <div class="copyright-footer">
+                    <div class="copy-right">
+                        <p>© @DateTime.Now.Year Weblog | Tasarım: <a href="http://w3layouts.com/" target="_blank" rel="noopener">W3layouts</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

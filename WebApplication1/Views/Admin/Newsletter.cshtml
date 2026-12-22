@@ -1,0 +1,37 @@
+@model List<Newsletter>
+@{
+    ViewData["Title"] = "Bülten Aboneleri";
+    Layout = "~/Views/Shared/admin.cshtml";
+}
+
+<div class="p-card">
+    <div class="p-card-head"><h5>Bülten aboneleri (@Model.Count)</h5></div>
+    <div class="p-card-body table-responsive">
+        @if (!Model.Any())
+        {
+            <p class="text-muted">Henüz abone yok.</p>
+        }
+        else
+        {
+            <table class="table table-striped">
+                <thead><tr><th>#</th><th>E-posta</th><th>Durum</th><th class="text-right"></th></tr></thead>
+                <tbody>
+                    @foreach (var n in Model)
+                    {
+                        <tr>
+                            <td>@n.mailID</td>
+                            <td>@n.mail</td>
+                            <td><span class="label @(n.mailstatus ? "label-primary" : "label-default")">@(n.mailstatus ? "Aktif" : "Pasif")</span></td>
+                            <td class="text-right">
+                                <form asp-action="NewsletterDelete" asp-route-id="@n.mailID" method="post" class="d-inline"
+                                      onsubmit="return confirm('Aboneyi silmek istediğinize emin misiniz?');">
+                                    <button type="submit" class="btn btn-danger btn-xs"><i class="fa fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

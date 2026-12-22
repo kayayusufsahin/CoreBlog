@@ -1,0 +1,21 @@
+@model List<writer>
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Yazar hakkında</h4>
+            @foreach (var item in Model)
+            {
+                <div class="d-flex mt-4 align-items-top">
+                    <img src="@TextHelper.Avatar(item.writeriamge)" class="img-sm rounded-circle mr-3" style="object-fit:cover" alt="">
+                    <div class="mb-0 flex-grow">
+                        <h5 class="mr-2 mb-2">@item.yazarName <small class="text-muted">@item.writermail</small></h5>
+                        <p class="mb-0 font-weight-light">@(string.IsNullOrWhiteSpace(item.writerabout) ? "Henüz hakkınızda bir şey yazmadınız." : item.writerabout)</p>
+                    </div>
+                    <div class="ml-auto">
+                        <a asp-controller="Writer" asp-action="writerprofil" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+@model List<cotact>
+@{
+    ViewData["Title"] = "İletişim Mesajları";
+    Layout = "~/Views/Shared/admin.cshtml";
+}
+
+<div class="p-card">
+    <div class="p-card-head"><h5>İletişim mesajları (@Model.Count)</h5></div>
+    <div class="p-card-body table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr><th></th><th>Gönderen</th><th>E-posta</th><th>Konu</th><th>Tarih</th><th class="text-right">İşlemler</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr class="@(c.contactstatus ? "font-weight-bold" : "")">
+                        <td>@if (c.contactstatus) { <span class="label label-danger">yeni</span> }</td>
+                        <td>@c.contactusername</td>
+                        <td><a href="mailto:@c.contactmail">@c.contactmail</a></td>
+                        <td>@TextHelper.Shorten(c.contactitle, 50)</td>
+                        <td><small>@c.contactedate.ToString("dd.MM.yyyy HH:mm")</small></td>
+                        <td class="text-right text-nowrap">
+                            <a asp-action="ContactDetail" asp-route-id="@c.contactID" class="btn btn-white btn-xs"><i class="fa fa-eye"></i> Oku</a>
+                            <form asp-action="ContactDelete" asp-route-id="@c.contactID" method="post" class="d-inline"
+                                  onsubmit="return confirm('Mesajı silmek istediğinize emin misiniz?');">
+                                <button type="submit" class="btn btn-danger btn-xs"><i class="fa fa-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

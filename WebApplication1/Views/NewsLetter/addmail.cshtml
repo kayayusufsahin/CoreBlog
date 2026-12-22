@@ -1,0 +1,20 @@
+@{
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<div class="tech-btm newsletter-box">
+    <h4>Mail bültenine abone ol</h4>
+    <p>Teknoloji, yazılım ve diğer yeni yazılarımızdan haberdar olun.</p>
+    @if (TempData["NewsletterSuccess"] is string ok)
+    {
+        <div class="alert alert-success py-2">@ok</div>
+    }
+    @if (TempData["NewsletterError"] is string err)
+    {
+        <div class="alert alert-danger py-2">@err</div>
+    }
+    <form asp-controller="NewsLetter" asp-action="addmail" method="post">
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <input type="email" placeholder="E-posta adresiniz" required name="mail">
+        <input type="submit" value="Abone Ol">
+    </form>
+</div>
